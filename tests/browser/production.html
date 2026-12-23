@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'" />
+<input id="resume" type="file" />
+<pre id="result">idle</pre>
+<script>
+  Object.defineProperties(Array.prototype, {
+    unique: { configurable: true, enumerable: true, value: () => [] },
+    remove: { configurable: true, enumerable: true, value: () => undefined },
+  })
+</script>
+<script src="./production/parser.js"></script>
+<script>
+  document.querySelector('#resume').addEventListener('change', async (event) => {
+    try {
+      const text = await window.extractResumeFile(event.target.files[0])
+      document.querySelector('#result').textContent = `ok:${text.length}:${text.includes('LangGraph')}`
+    } catch (error) {
+      document.querySelector('#result').textContent = `error:${error.name}:${error.message}:${error.stack}`
+    }
+  })
+</script>

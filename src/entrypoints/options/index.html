@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="manifest.open_in_tab" content="true">
+<meta name="manifest.browser_style" content="false">
+<meta name="manifest.include" content="['chrome', 'firefox']">
+<title>Boss Helper JD · 自动选简历</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fa;color:#18343c;font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif}
+main{max-width:820px;margin:7vh auto;padding:24px}header{display:flex;align-items:center;gap:10px;font-weight:650;color:#0f7167}h1{font-size:32px;margin:.6em 0 0}h2{font-size:18px}p{color:#526670;margin:8px 0 18px}
+section{background:white;border:1px solid #dce5e8;border-radius:18px;padding:22px;margin:18px 0}
+button{cursor:pointer;font:inherit;font-size:15px;border-radius:9px;background:#087b6d;color:white;padding:9px 16px;border:0;font-weight:600}button:hover{background:#05665b}button:disabled{opacity:.6;cursor:wait}small{display:block;color:#617783;margin-top:12px;font-size:14px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #e8edef}li span{font-size:14px;color:#516972}
+#notice{color:#0a695e;font-weight:600;margin:12px 0 0}#notice.error{color:#aa342a}#status{font-size:14px;color:#14665c}
+textarea,input[type="text"]{width:100%;border:1px solid #c7d8dc;border-radius:9px;padding:10px 12px;color:#162d34;background:white;margin:6px 0;font:inherit}
+textarea{resize:vertical;line-height:1.5}textarea:focus,input:focus{outline:2px solid #0c8c79;outline-offset:2px}
+h2{margin:0}header{justify-content:flex-start}
+.controls{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#example button{background:#f1f6f6;color:#235951;padding:5px 10px;font-size:14px;margin-right:6px}
+#result{margin-top:8px;padding:11px;border-radius:10px;background:#eaf7f3;color:#0d6a5f;display:block}
+#state{font-weight:650;color:#07675c}#switch.off{background:#edf4f5;color:#35555c}#route-errors{color:#b3381b}
+main{margin:12px auto}h1{font-size:27px}section{margin:14px 0;padding:18px}
+</style>
+</head>
+<body><main>
+<header><img width="30" height="30" src="/icons/48.png" alt="">Boss Helper</header>
+<h1>按岗位 JD 自动选简历</h1>
+<section>
+<div class="controls"><div id="state" role="status">正在读取设置…</div><button id="switch" disabled>启用自动选择</button></div>
+<p id="mode"></p>
+<div id="route-errors" role="alert"></div>
+<small id="model-status"></small>
+</section>
+<section id="try" hidden>
+<h2>在本机试选</h2>
+<p>点示例或粘贴 JD 即可查看选择理由。这里只试选，不调用模型、不投递。</p>
+<div id="example"><button id="dev">开发示例</button><button id="eval">测评示例</button><button id="pm">产品示例</button></div>
+<input id="job" type="text" placeholder="岗位名称（选填）" aria-label="岗位名称">
+<textarea id="jd" rows="3" placeholder="粘贴岗位职责和任职要求" aria-label="岗位职责和任职要求"></textarea>
+<output id="result" aria-live="polite">请填写岗位描述。</output>
+</section>
+<section>
+<h2>导入简历</h2>
+<p>新增的简历单独保存，不会替换自动选择使用的三个版本。</p>
+<button id="select" disabled>选择多份简历</button>
+<input id="files" type="file" accept=".pdf,.docx,.txt,.md" multiple hidden>
+<small>按住 Ctrl 可一次选择多个文件。支持 PDF、DOCX、TXT、MD，每份最多 10 MB。</small>
+<div id="notice" role="status" aria-live="polite">正在读取本机配置…</div>
+</section>
+<section><h2>已保存的简历与预设</h2><ul id="items"></ul><div id="status"></div></section>
+<p>只在本机提取文字并保存到此扩展。导入不会上传附件、调用模型或开启自动投递。自动模式仅为评分和招呼语选取简历内容，不会替换 BOSS 直聘的 PDF 附件。</p>
+</main><script type="module" src="./main.ts"></script></body></html>
